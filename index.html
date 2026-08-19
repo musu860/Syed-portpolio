@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N. Syed Mushthafa — Friendly Neighborhood Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --spidey-red: #E4312B;
+    --spidey-red-dark: #A8180F;
+    --web-blue: #0D3B66;
+    --web-blue-light: #1C5C99;
+    --ink: #14161A;
+    --newsprint: #E9EEF3;
+    --newsprint-panel: #F6F8FA;
+    --yellow: #FFC93C;
+    --white: #FFFFFF;
+    --line: rgba(20,22,26,0.16);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(13,59,102,0.14) 1px, transparent 0) 0 0/22px 22px,
+      var(--newsprint);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  .display{ font-family:'Bangers', cursive; letter-spacing:0.5px; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  ::selection{ background:var(--yellow); color:var(--ink); }
+
+  a{ color:inherit; }
+
+  /* ---------- Web overlay corners ---------- */
+  .web-corner{
+    position:fixed;
+    width:min(38vw,320px);
+    height:min(38vw,320px);
+    pointer-events:none;
+    opacity:0.16;
+    z-index:2;
+  }
+  .web-corner.tl{ top:-40px; left:-40px; }
+  .web-corner.br{ top:auto; bottom:-40px; right:-40px; left:auto; transform:rotate(180deg); }
+  .web-corner path{
+    fill:none; stroke:var(--web-blue); stroke-width:1.4;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw-web 2.4s ease-out forwards;
+  }
+  @keyframes draw-web{ to{ stroke-dashoffset:0; } }
+
+  /* ---------- Sticky masthead nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink);
+    border-bottom:4px solid var(--spidey-red);
+    padding:14px 5vw;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand svg{ width:30px; height:30px; flex-shrink:0; }
+  .brand span{
+    color:var(--white); font-family:'Bangers', cursive;
+    font-size:clamp(1.05rem,2.4vw,1.4rem); letter-spacing:1px;
+  }
+  nav.links{ display:flex; gap:clamp(10px,2vw,26px); flex-wrap:wrap; }
+  nav.links a{
+    color:#cfd7e0; text-decoration:none; font-size:0.82rem;
+    font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    border-bottom:2px solid transparent; padding-bottom:3px;
+    transition:color .2s, border-color .2s;
+  }
+  nav.links a:hover, nav.links a:focus-visible{ color:var(--yellow); border-color:var(--yellow); }
+
+  section{ position:relative; z-index:3; padding:clamp(50px,8vw,96px) 5vw; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:88vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:clamp(60px,10vw,110px);
+    position:relative;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--spidey-red); color:var(--white);
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:700;
+    letter-spacing:0.14em; text-transform:uppercase;
+    padding:7px 14px; width:fit-content;
+    clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+    margin-bottom:22px;
+  }
+  .hero-eyebrow .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--yellow);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:0.4; transform:scale(0.7);} }
+
+  h1.hero-title{
+    font-size:clamp(2.6rem, 8vw, 6.4rem);
+    line-height:0.95;
+    color:var(--web-blue);
+    -webkit-text-stroke:2px var(--ink);
+    text-shadow: 5px 5px 0 var(--spidey-red);
+    max-width:16ch;
+  }
+  @media (max-width:640px){
+    h1.hero-title{ text-shadow:3px 3px 0 var(--spidey-red); -webkit-text-stroke:1.4px var(--ink); }
+  }
+
+  .hero-sub{
+    margin-top:26px; max-width:56ch;
+    font-size:clamp(1rem,1.6vw,1.15rem); color:#2b2f36;
+    background:var(--white);
+    border:2px solid var(--ink);
+    border-radius:22px 22px 22px 4px;
+    padding:18px 22px;
+    box-shadow:5px 5px 0 var(--line);
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:700; font-size:0.92rem; text-decoration:none;
+    padding:13px 24px; border:2.5px solid var(--ink); border-radius:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--spidey-red); color:var(--white); box-shadow:4px 4px 0 var(--ink); }
+  .btn-ghost{ background:transparent; color:var(--ink); box-shadow:4px 4px 0 var(--web-blue); }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn-ghost:hover{ box-shadow:6px 6px 0 var(--web-blue); }
+  .btn:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink); }
+
+  /* ---------- Section headers ---------- */
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:38px; flex-wrap:wrap; }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; font-weight:700;
+    color:var(--spidey-red); letter-spacing:0.1em; text-transform:uppercase;
+    border:1.5px solid var(--spidey-red); padding:3px 10px; border-radius:20px;
+  }
+  h2.section-title{
+    font-family:'Bangers',cursive; font-size:clamp(1.9rem,4.4vw,3rem);
+    color:var(--ink); letter-spacing:0.5px;
+  }
+  .section-title .accent{ color:var(--web-blue); }
+
+  /* ---------- Comic panel base ---------- */
+  .panel{
+    background:var(--newsprint-panel);
+    border:2.5px solid var(--ink);
+    border-radius:6px;
+    box-shadow:6px 6px 0 var(--line);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .panel:hover{ transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--line); }
+
+  /* ---------- ID Card ---------- */
+  .id-wrap{ display:grid; grid-template-columns: 1.1fr 1.5fr; gap:34px; align-items:stretch; }
+  @media (max-width:820px){ .id-wrap{ grid-template-columns:1fr; } }
+
+  .id-card{
+    background:var(--web-blue);
+    color:var(--white);
+    border-radius:14px;
+    border:2.5px solid var(--ink);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .id-card::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .id-badge{
+    display:inline-block; background:var(--yellow); color:var(--ink);
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.68rem;
+    letter-spacing:0.1em; padding:4px 10px; border-radius:20px; margin-bottom:16px;
+  }
+  .id-avatar{
+    width:84px; height:84px; border-radius:50%;
+    background:var(--spidey-red); border:3px solid var(--white);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .id-avatar svg{ width:46px; height:46px; }
+  .id-name{ font-family:'Bangers',cursive; font-size:1.9rem; letter-spacing:0.5px; }
+  .id-alias{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#cfe0f5; margin-bottom:18px; }
+  .id-row{ display:flex; gap:10px; font-size:0.9rem; padding:8px 0; border-top:1px solid rgba(255,255,255,0.18); }
+  .id-row:first-of-type{ border-top:1px solid rgba(255,255,255,0.18); margin-top:6px;}
+  .id-row .k{ width:96px; flex-shrink:0; opacity:0.7; font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; padding-top:2px;}
+  .id-row .v a{ text-decoration:none; color:var(--white); border-bottom:1px dotted rgba(255,255,255,0.5); }
+  .id-row .v a:hover{ color:var(--yellow); border-color:var(--yellow); }
+
+  .mission-brief{ padding:32px; display:flex; flex-direction:column; justify-content:center; }
+  .mission-brief h3{ font-family:'Bangers',cursive; font-size:1.5rem; color:var(--spidey-red); margin-bottom:14px; letter-spacing:0.4px;}
+  .mission-brief p{ color:#333; margin-bottom:14px; }
+  .mission-brief p:last-child{ margin-bottom:0; }
+  .stamp{
+    margin-top:18px; align-self:flex-start;
+    border:2.5px solid var(--spidey-red); color:var(--spidey-red);
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.72rem;
+    letter-spacing:0.12em; text-transform:uppercase; padding:6px 14px;
+    transform:rotate(-4deg); border-radius:4px;
+  }
+
+  /* ---------- Training / education ---------- */
+  .training-grid{ display:grid; gap:18px; }
+  .train-row{
+    display:grid; grid-template-columns: 90px 1fr auto; gap:18px; align-items:center;
+    padding:18px 22px;
+  }
+  @media (max-width:640px){ .train-row{ grid-template-columns:60px 1fr; } .train-row .score{ grid-column:2; justify-self:start; } }
+  .train-row .yr{ font-family:'Bangers',cursive; font-size:1.6rem; color:var(--web-blue); line-height:1; }
+  .train-row h4{ font-size:1.05rem; font-weight:700; }
+  .train-row .inst{ color:#565d66; font-size:0.9rem; margin-top:2px; }
+  .score{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.95rem;
+    background:var(--yellow); color:var(--ink); padding:8px 14px; border-radius:8px;
+    border:2px solid var(--ink); white-space:nowrap;
+  }
+
+  /* ---------- Gadget arsenal / skills ---------- */
+  .gadget-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
+  .gadget-card{ padding:24px; }
+  .gadget-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .gadget-icon{
+    width:42px; height:42px; border-radius:10px; flex-shrink:0;
+    background:var(--spidey-red); display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--ink);
+  }
+  .gadget-icon svg{ width:22px; height:22px; stroke:var(--white); fill:none; }
+  .gadget-card h4{ font-family:'Bangers',cursive; font-size:1.25rem; letter-spacing:0.3px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem; font-weight:500;
+    background:var(--newsprint); border:1.5px solid var(--ink); color:var(--ink);
+    padding:6px 11px; border-radius:20px;
+  }
+
+  /* ---------- Commendations / certifications ---------- */
+  .badge-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .badge-card{
+    display:flex; gap:16px; align-items:flex-start; padding:22px;
+  }
+  .badge-icon{
+    width:48px; height:48px; border-radius:50%; flex-shrink:0;
+    background:conic-gradient(var(--yellow), var(--spidey-red), var(--web-blue), var(--yellow));
+    display:flex; align-items:center; justify-content:center;
+    border:2.5px solid var(--ink);
+  }
+  .badge-icon span{
+    width:36px; height:36px; border-radius:50%; background:var(--newsprint-panel);
+    display:flex; align-items:center; justify-content:center; font-size:1.05rem;
+  }
+  .badge-card h4{ font-weight:700; font-size:1rem; margin-bottom:4px; }
+  .badge-card p{ color:#565d66; font-size:0.88rem; }
+
+  /* ---------- Mission log / project ---------- */
+  .mission-panel{
+    padding:clamp(26px,4vw,44px);
+    position:relative;
+    background:
+      linear-gradient(var(--newsprint-panel), var(--newsprint-panel));
+  }
+  .mission-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:18px;}
+  .case-no{ font-family:'JetBrains Mono',monospace; color:var(--web-blue); font-weight:700; font-size:0.8rem; letter-spacing:0.08em; }
+  .mission-panel h3{
+    font-family:'Bangers',cursive; font-size:clamp(1.5rem,3vw,2.1rem);
+    color:var(--ink); line-height:1.15; max-width:34ch; margin-top:6px;
+  }
+  .threat-level{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:700;
+    background:var(--ink); color:var(--yellow); padding:6px 12px; border-radius:6px;
+    letter-spacing:0.08em; white-space:nowrap;
+  }
+  .mission-cols{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:22px; }
+  @media (max-width:700px){ .mission-cols{ grid-template-columns:1fr; } }
+  .mission-cols h5{
+    font-family:'JetBrains Mono',monospace; font-size:0.74rem; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--spidey-red); margin-bottom:8px;
+  }
+  .mission-cols p{ color:#333; font-size:0.94rem; }
+
+  /* ---------- Field reports ---------- */
+  .clip-list{ display:flex; flex-direction:column; gap:16px; }
+  .clip{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:20px 22px;
+    border-left:5px solid var(--spidey-red);
+  }
+  .clip .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:700;
+    color:var(--white); background:var(--web-blue); padding:4px 9px; border-radius:5px;
+    white-space:nowrap; margin-top:3px;
+  }
+  .clip p{ font-size:0.94rem; color:#2b2f36; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink); color:#c9d2db;
+    padding:50px 5vw 34px; position:relative; z-index:3;
+    border-top:4px solid var(--spidey-red);
+  }
+  .foot-line{
+    font-family:'Bangers',cursive; color:var(--white); font-size:clamp(1.4rem,3vw,2rem);
+    max-width:20ch; margin-bottom:22px;
+  }
+  .foot-links{ display:flex; gap:26px; flex-wrap:wrap; margin-bottom:26px; font-size:0.9rem; }
+  .foot-links a{ text-decoration:none; color:#c9d2db; border-bottom:1px dotted transparent; }
+  .foot-links a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  .foot-fine{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#6a7480; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<svg class="web-corner tl" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,0 L300,300 M0,60 L200,300 M0,130 L110,300 M60,0 L300,200 M130,0 L300,110 M0,0 L0,300 M0,0 L300,0"/>
+  <path d="M0,20 Q60,60 20,0 M0,70 Q90,100 70,0 M0,150 Q140,160 150,0 M0,230 Q210,220 230,0"/>
+</svg>
+<svg class="web-corner br" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,0 L300,300 M0,60 L200,300 M0,130 L110,300 M60,0 L300,200 M130,0 L300,110 M0,0 L0,300 M0,0 L300,0"/>
+  <path d="M0,20 Q60,60 20,0 M0,70 Q90,100 70,0 M0,150 Q140,160 150,0 M0,230 Q210,220 230,0"/>
+</svg>
+
+<header class="nav">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="20" cy="20" r="7" fill="#E4312B" stroke="#fff" stroke-width="2"/>
+      <g stroke="#fff" stroke-width="1.6">
+        <path d="M20 13 L20 2"/><path d="M20 27 L20 38"/>
+        <path d="M13 20 L2 20"/><path d="M27 20 L38 20"/>
+        <path d="M15 15 L6 6"/><path d="M25 25 L34 34"/>
+        <path d="M15 25 L6 34"/><path d="M25 15 L34 6"/>
+      </g>
+    </svg>
+    <span>SYED&nbsp;MUSHTHAFA</span>
+  </div>
+  <nav class="links">
+    <a href="#id">Identity</a>
+    <a href="#training">Training</a>
+    <a href="#gadgets">Gadgets</a>
+    <a href="#commendations">Commendations</a>
+    <a href="#mission">Mission Log</a>
+    <a href="#reports">Field Reports</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span> SPIDER-SENSE: AVAILABLE FOR HIRE</div>
+  <h1 class="hero-title display">YOUR FRIENDLY<br>NEIGHBORHOOD<br>DEVELOPER.</h1>
+  <p class="hero-sub">Python by day, Java by night, and a soft spot for clean web builds in between. Based in Chennai — swinging into backend logic and frontend fundamentals with equal enthusiasm.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="mailto:nmusthafa2017@gmail.com">📩 Send a Signal</a>
+    <a class="btn btn-ghost" href="#mission">🕸️ See the Mission Log</a>
+  </div>
+</section>
+
+<section id="id">
+  <div class="section-head">
+    <span class="section-tag">001</span>
+    <h2 class="section-title">Hero <span class="accent">ID Card</span></h2>
+  </div>
+  <div class="id-wrap">
+    <div class="id-card">
+      <span class="id-badge">CLEARANCE: ENTRY-LEVEL DEV</span>
+      <div class="id-avatar">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="7" fill="#14161A" stroke="#fff" stroke-width="2"/>
+          <g stroke="#fff" stroke-width="1.6">
+            <path d="M20 13 L20 2"/><path d="M20 27 L20 38"/>
+            <path d="M13 20 L2 20"/><path d="M27 20 L38 20"/>
+            <path d="M15 15 L6 6"/><path d="M25 25 L34 34"/>
+            <path d="M15 25 L6 34"/><path d="M25 15 L34 6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="id-name">N. Syed Mushthafa</div>
+      <div class="id-alias mono">B.E · Computer Science &amp; Engineering</div>
+
+      <div class="id-row"><div class="k">Email</div><div class="v"><a href="mailto:nmusthafa2017@gmail.com">nmusthafa2017@gmail.com</a></div></div>
+      <div class="id-row"><div class="k">Phone</div><div class="v"><a href="tel:+916381121271">+91 63811 21271</a></div></div>
+      <div class="id-row"><div class="k">Base</div><div class="v">Porur, Chennai 600116</div></div>
+      <div class="id-row"><div class="k">Languages</div><div class="v">Tamil, English</div></div>
+    </div>
+
+    <div class="mission-brief panel">
+      <h3>Career Objective</h3>
+      <p>To enhance my professional skills, capabilities and knowledge in an organization which recognizes the value of hard work — and trusts me with responsibilities and challenges.</p>
+      <p>Trained in Python and Java fundamentals, comfortable with core web building blocks, and always looking for the next problem worth solving.</p>
+      <div class="stamp">Status: Ready to Deploy</div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="section-head">
+    <span class="section-tag">002</span>
+    <h2 class="section-title">Training <span class="accent">Academy</span></h2>
+  </div>
+  <div class="training-grid">
+    <div class="train-row panel">
+      <div class="yr">'21</div>
+      <div>
+        <h4>B.E. Computer Science &amp; Engineering</h4>
+        <div class="inst">J.J College of Engineering, Trichy · 2017–2021</div>
+      </div>
+      <div class="score">CGPA 7.09</div>
+    </div>
+    <div class="train-row panel">
+      <div class="yr">'17</div>
+      <div>
+        <h4>Higher Secondary (H.S.C.)</h4>
+        <div class="inst">R.C. Higher Secondary School</div>
+      </div>
+      <div class="score">80.2%</div>
+    </div>
+    <div class="train-row panel">
+      <div class="yr">'15</div>
+      <div>
+        <h4>SSLC</h4>
+        <div class="inst">R.C. Higher Secondary School</div>
+      </div>
+      <div class="score">67.75%</div>
+    </div>
+  </div>
+</section>
+
+<section id="gadgets">
+  <div class="section-head">
+    <span class="section-tag">003</span>
+    <h2 class="section-title">Gadget <span class="accent">Arsenal</span></h2>
+  </div>
+  <div class="gadget-grid">
+
+    <div class="gadget-card panel">
+      <div class="gadget-head">
+        <div class="gadget-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18L14.5 10l1.3 4.5L12 12l-3.8 2.5L9.5 10 6 7.5h4.5z" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Python</h4>
+      </div>
+      <div class="chip-row">
+        <span class="chip">I/O Statements</span>
+        <span class="chip">Operators</span>
+        <span class="chip">Functions</span>
+        <span class="chip">Modules &amp; Packages</span>
+        <span class="chip">File Handling</span>
+        <span class="chip">Regular Expressions</span>
+        <span class="chip">Exception Handling</span>
+        <span class="chip">OOPs Concepts</span>
+        <span class="chip">Multithreading</span>
+      </div>
+    </div>
+
+    <div class="gadget-card panel">
+      <div class="gadget-head">
+        <div class="gadget-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M8 6l-4 6 4 6M16 6l4 6-4 6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Web Development</h4>
+      </div>
+      <div class="chip-row">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">jQuery (basics)</span>
+        <span class="chip">JavaScript (basics)</span>
+        <span class="chip">Vue.js (basics)</span>
+      </div>
+    </div>
+
+    <div class="gadget-card panel">
+      <div class="gadget-head">
+        <div class="gadget-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11h6M9 15h6" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Java</h4>
+      </div>
+      <div class="chip-row">
+        <span class="chip">I/O Statements</span>
+        <span class="chip">OOPs Concepts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="commendations">
+  <div class="section-head">
+    <span class="section-tag">004</span>
+    <h2 class="section-title">Commendations</h2>
+  </div>
+  <div class="badge-grid">
+    <div class="badge-card panel">
+      <div class="badge-icon"><span>🕸️</span></div>
+      <div>
+        <h4>Basics of Ethical Hacking</h4>
+        <p>Certification covering foundational ethical hacking concepts.</p>
+      </div>
+    </div>
+    <div class="badge-card panel">
+      <div class="badge-icon"><span>🐍</span></div>
+      <div>
+        <h4>Python Course — Accord Info Matrix</h4>
+        <p>Completed structured coursework in core Python programming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="section-head">
+    <span class="section-tag">005</span>
+    <h2 class="section-title">Mission <span class="accent">Log</span></h2>
+  </div>
+  <div class="mission-panel panel">
+    <div class="mission-top">
+      <div>
+        <div class="case-no mono">CASE FILE — MAIN PROJECT</div>
+        <h3>Hierarchical Access Control to Prevent Illegal User Access to Cloud-Stored Data</h3>
+      </div>
+      <div class="threat-level">SECURITY · CLOUD</div>
+    </div>
+    <div class="mission-cols">
+      <div>
+        <h5>The Threat</h5>
+        <p>Unauthorized users gaining illegitimate access to sensitive data stored in cloud computing environments.</p>
+      </div>
+      <div>
+        <h5>The Countermeasure</h5>
+        <p>A hierarchical access control system designed to restrict and structure data access, keeping cloud-stored information out of the wrong hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reports">
+  <div class="section-head">
+    <span class="section-tag">006</span>
+    <h2 class="section-title">Field Reports</h2>
+  </div>
+  <div class="clip-list">
+    <div class="clip panel">
+      <span class="tag">EVENT</span>
+      <p><strong>Paper Presentation</strong> at TISCA'20 — M.I.E.T College of Engineering.</p>
+    </div>
+    <div class="clip panel">
+      <span class="tag">WORKSHOP</span>
+      <p><strong>3-Day Ethical Hacking Workshop</strong> — M.I.E.T College of Engineering.</p>
+    </div>
+    <div class="clip panel">
+      <span class="tag">SYMPOSIUM</span>
+      <p><strong>3-Day Technical Symposium</strong> — Jamal Mohamed College of Arts and Science.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-line">"With great code comes great responsibility."</div>
+  <div class="foot-links">
+    <a href="mailto:nmusthafa2017@gmail.com">nmusthafa2017@gmail.com</a>
+    <a href="tel:+916381121271">+91 63811 21271</a>
+    <span>Porur, Chennai 600116</span>
+  </div>
+  <div class="foot-fine mono">© N. Syed Mushthafa — this portfolio is true to the best of my knowledge and belief.</div>
+</footer>
+
+</body>
+</html>
